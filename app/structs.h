@@ -15,6 +15,7 @@ typedef enum {
   TaskNameInput,
   TaskDescriptionInput,
   PriceInput,
+  DeleteTask,
   Count
 } AppScene;
 
@@ -42,6 +43,7 @@ typedef enum {
   AppEvent_ViewStats,
   AppEvent_TaskDescriptionInput,
   AppEvent_PriceInput,
+  AppEvent_DeleteTask,
 } AppEvent;
 
 /* main menu scene */

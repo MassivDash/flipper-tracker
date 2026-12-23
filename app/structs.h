@@ -23,7 +23,8 @@ typedef enum {
   AppView_Menu,
   AppView_ViewTasks,
   AppView_TaskActions,
-  AppView_TaskContinue,
+  AppView_Dialog,
+  AppView_Timer,
   AppView_ViewStats,
   AppView_EditTask,
   AppView_TaskNameInput,
@@ -44,6 +45,9 @@ typedef enum {
   AppEvent_TaskDescriptionInput,
   AppEvent_PriceInput,
   AppEvent_DeleteTask,
+  AppEvent_TimerTick,
+  AppEvent_TimerToggle,
+  AppEvent_TimerBack,
 } AppEvent;
 
 /* main menu scene */

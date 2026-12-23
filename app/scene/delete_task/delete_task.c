@@ -36,8 +36,7 @@ void scene_on_enter_delete_task(void *context) {
   dialog_ex_set_result_callback(dialog_ex, delete_task_dialog_callback);
   dialog_ex_set_context(dialog_ex, app);
 
-  // The dialog is shared with the timer screen
-  view_dispatcher_switch_to_view(app->view_dispatcher, AppView_TaskContinue);
+  view_dispatcher_switch_to_view(app->view_dispatcher, AppView_Dialog);
 }
 
 bool scene_on_event_delete_task(void *context, SceneManagerEvent event) {

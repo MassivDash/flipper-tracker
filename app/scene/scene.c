@@ -5,6 +5,7 @@
 #include <gui/modules/dialog_ex.h>
 #include <gui/view.h>
 // scenes
+#include "./delete_task/delete_task.h"
 #include "./edit_description/edit_description.h"
 #include "./edit_name/edit_name.h"
 #include "./edit_price/edit_price.h"
@@ -23,7 +24,8 @@ void (*const scene_on_enter_handlers[])(void *) = {
     scene_on_enter_task_actions,    scene_on_enter_task_continue,
     scene_on_enter_view_stats,      scene_on_enter_edit_task,
     scene_on_enter_task_name_input, scene_on_enter_task_description_input,
-    scene_on_enter_price_input};
+    scene_on_enter_price_input,
+    scene_on_enter_delete_task};
 
 /** collection of all scene on event handlers - in the same order as their enum
  */
@@ -32,7 +34,8 @@ bool (*const scene_on_event_handlers[])(void *, SceneManagerEvent) = {
     scene_on_event_task_actions,    scene_on_event_task_continue,
     scene_on_event_view_stats,      scene_on_event_edit_task,
     scene_on_event_task_name_input, scene_on_event_task_description_input,
-    scene_on_event_price_input};
+    scene_on_event_price_input,
+    scene_on_event_delete_task};
 
 /** collection of all scene on exit handlers - in the same order as their enum
  */
@@ -41,7 +44,8 @@ void (*const scene_on_exit_handlers[])(void *) = {
     scene_on_exit_task_actions,    scene_on_exit_task_continue,
     scene_on_exit_view_stats,      scene_on_exit_edit_task,
     scene_on_exit_task_name_input, scene_on_exit_task_description_input,
-    scene_on_exit_price_input};
+    scene_on_exit_price_input,
+    scene_on_exit_delete_task};
 
 /** collection of all on_enter, on_event, on_exit handlers */
 const SceneManagerHandlers scene_event_handlers = {

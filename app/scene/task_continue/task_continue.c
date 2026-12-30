@@ -97,13 +97,13 @@ bool scene_on_event_task_continue(void *context, SceneManagerEvent event) {
   App *app = context;
   DialogEx *dialog_ex = app->dialog;
   bool consumed = false;
-  Task *task_copy = (Task *)malloc(sizeof(Task));
 
   if (event.type == SceneManagerEventTypeCustom) {
 
     switch (event.event) {
     case DialogExResultCenter: {
       // Allocate memory for a copy of current_task
+      Task *task_copy = (Task *)malloc(sizeof(Task));
       if (task_copy == NULL) {
         FURI_LOG_E(TAG, "Failed to allocate memory for task_copy");
         return false;
@@ -114,20 +114,7 @@ bool scene_on_event_task_continue(void *context, SceneManagerEvent event) {
 
       // Task is running -> stop it
       if (task_copy->status == TaskStatus_Running) {
-        // Change status to stopped
-        task_copy->status = TaskStatus_Stopped;
-
-        // Get current date and time, update the end time
-        DateTime datetime_end_time = {0};
-        furi_hal_rtc_get_datetime(&datetime_end_time);
-        task_copy->end_time = datetime_end_time;
-
-        // Calculate the time difference
-        DateTime datetime_start_time = task_copy->last_start_time;
-
-        int32_t time_difference_minutes = calculate_time_difference_in_minutes(
-            &datetime_start_time, &datetime_end_time);
-        task_copy->total_time_minutes += time_difference_minutes;
+        task_stop(task_copy);
 
         // Update UI
         dialog_ex_set_center_button_text(dialog_ex, "Start");

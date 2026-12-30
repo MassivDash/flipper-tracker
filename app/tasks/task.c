@@ -257,6 +257,11 @@ void tasks_free(Tasks *tasks) {
   }
 }
 
+/** What the screens call the state of a task */
+const char *task_state_label(bool running, bool completed) {
+  return running ? "Running" : completed ? "Done" : "Stopped";
+}
+
 TaskStatus string_to_task_status(const char *status_str) {
   if (strcmp(status_str, "Running") == 0)
     return TaskStatus_Running;

@@ -21,6 +21,7 @@ void tasks_free(Tasks *tasks);
 void task_remove(App *app, const char *task_id);
 void current_task_empty(App *app);
 
+const char *task_state_label(bool running, bool completed);
 TaskStatus string_to_task_status(const char *status_str);
 const char *task_status_to_string(TaskStatus status);
 #endif // TASK_H
